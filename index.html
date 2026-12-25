@@ -1,0 +1,875 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080914">
+<title>uxfrae — somewhere online</title>
+<meta name="description" content="A little corner of the internet belonging to uxfrae.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #080914;
+  --panel: #101222;
+  --purple: #a78bfa;
+  --blue: #62b8ff;
+  --text: #f1efff;
+  --muted: #85869f;
+  --line: rgba(255,255,255,.09);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Space Grotesk", sans-serif;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button { font: inherit; }
+
+::selection {
+  background: var(--purple);
+  color: #080914;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(107,75,190,.17), transparent 45%),
+    radial-gradient(ellipse at 85% 75%, rgba(44,113,195,.14), transparent 45%),
+    #080914;
+}
+
+.orb {
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: .18;
+  animation: float 16s ease-in-out infinite alternate;
+}
+
+.orb.one {
+  background: #8b5cf6;
+  top: -200px;
+  left: -150px;
+}
+
+.orb.two {
+  background: #258bff;
+  bottom: -200px;
+  right: -150px;
+  animation-delay: -8s;
+}
+
+@keyframes float {
+  to { transform: translate(100px, 120px) scale(1.3); }
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: .025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+}
+
+.container {
+  width: min(1000px, calc(100% - 40px));
+  margin: auto;
+}
+
+header {
+  height: 85px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+}
+
+.logo span { color: var(--purple); }
+
+.nav {
+  display: flex;
+  gap: 28px;
+}
+
+.nav a {
+  color: var(--muted);
+  font-size: 12px;
+  transition: color .2s;
+}
+
+.nav a:hover { color: white; }
+
+.hero {
+  min-height: 690px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.availability {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 10px "Space Mono", monospace;
+  letter-spacing: 1px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 35px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #80edb0;
+  box-shadow: 0 0 12px #80edb0;
+  animation: blink 2s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: .3; }
+}
+
+.hero h1 {
+  font-size: clamp(85px, 16vw, 160px);
+  line-height: .8;
+  letter-spacing: -.105em;
+  margin: 0;
+  font-weight: 700;
+}
+
+.hero h1 .name {
+  display: block;
+  background: linear-gradient(110deg, #fff 10%, #bca5ff 45%, #63baff 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero h1 .sub {
+  display: block;
+  font-size: clamp(35px, 6vw, 65px);
+  letter-spacing: -.06em;
+  margin-top: 22px;
+  color: #777894;
+  font-weight: 500;
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-top: 55px;
+  gap: 30px;
+}
+
+.hero-bottom p {
+  max-width: 370px;
+  color: #a2a2ba;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.hero-bottom strong { color: white; }
+
+.hero-meta {
+  font: 10px/2 "Space Mono", monospace;
+  text-align: right;
+  color: var(--muted);
+}
+
+.hero-meta span { color: var(--purple); }
+
+.equalizer {
+  height: 55px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-top: 35px;
+}
+
+.equalizer i {
+  width: 4px;
+  height: 12px;
+  border-radius: 5px;
+  background: linear-gradient(to top, var(--blue), var(--purple));
+  animation: equalize .8s ease-in-out infinite alternate;
+}
+
+.equalizer i:nth-child(2n) { animation-delay: -.3s; }
+.equalizer i:nth-child(3n) { animation-delay: -.6s; }
+.equalizer i:nth-child(4n) { animation-delay: -.15s; }
+
+@keyframes equalize {
+  from { height: 7px; }
+  to { height: 48px; }
+}
+
+.ticker {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 17px 0;
+  overflow: hidden;
+  background: rgba(255,255,255,.015);
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: slide 35s linear infinite;
+}
+
+.ticker span {
+  padding-right: 40px;
+  color: var(--muted);
+  font: 10px "Space Mono", monospace;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.ticker b { color: var(--purple); }
+
+@keyframes slide {
+  to { transform: translateX(-50%); }
+}
+
+section.content {
+  padding: 110px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 45px;
+}
+
+.section-top h2 {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 53px);
+  letter-spacing: -3px;
+}
+
+.section-number {
+  font: 10px "Space Mono", monospace;
+  color: var(--purple);
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+}
+
+.intro-big {
+  font-size: clamp(25px, 4vw, 42px);
+  line-height: 1.25;
+  letter-spacing: -1.5px;
+}
+
+.intro-big span { color: var(--purple); }
+
+.intro-small {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+  align-self: center;
+}
+
+.music-card {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: linear-gradient(130deg, rgba(167,139,250,.10), rgba(98,184,255,.035));
+  padding: 35px;
+  position: relative;
+  overflow: hidden;
+}
+
+.music-card::before {
+  content: "♫";
+  position: absolute;
+  right: 25px;
+  top: -65px;
+  font-size: 240px;
+  color: rgba(167,139,250,.055);
+  pointer-events: none;
+}
+
+.music-inner { position: relative; }
+
+.music-label {
+  font: 10px "Space Mono", monospace;
+  color: var(--purple);
+  letter-spacing: 2px;
+}
+
+.music-card h3 {
+  font-size: 40px;
+  letter-spacing: -2px;
+  margin: 35px 0 5px;
+}
+
+.music-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 450px;
+}
+
+.track-visual {
+  display: flex;
+  gap: 6px;
+  height: 90px;
+  align-items: center;
+  margin-top: 35px;
+}
+
+.track-visual span {
+  flex: 1;
+  border-radius: 5px;
+  background: linear-gradient(to top, #7160e8, #63baff);
+  opacity: .8;
+  animation: bars 1.2s ease-in-out infinite alternate;
+}
+
+.track-visual span:nth-child(3n) { animation-delay: -.7s; }
+.track-visual span:nth-child(2n) { animation-delay: -.4s; }
+
+@keyframes bars {
+  from { height: 12%; }
+  to { height: 95%; }
+}
+
+.hobbies {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.hobby {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 28px;
+  background: rgba(255,255,255,.018);
+  transition: .3s;
+}
+
+.hobby:hover {
+  transform: translateY(-5px);
+  border-color: rgba(167,139,250,.5);
+  background: rgba(167,139,250,.06);
+}
+
+.hobby-icon {
+  font-size: 27px;
+}
+
+.hobby h3 {
+  margin: 25px 0 8px;
+  font-size: 24px;
+  letter-spacing: -1px;
+}
+
+.hobby p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.socials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.social {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: rgba(255,255,255,.018);
+  transition: .3s;
+}
+
+.social:hover {
+  background: rgba(167,139,250,.08);
+  border-color: var(--purple);
+  transform: translateY(-4px);
+}
+
+.social-left {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.social strong { font-size: 19px; }
+
+.social small {
+  color: var(--muted);
+  font: 10px "Space Mono", monospace;
+}
+
+.social-arrow {
+  color: var(--purple);
+  font-size: 22px;
+  transition: transform .3s;
+}
+
+.social:hover .social-arrow {
+  transform: translate(4px,-4px);
+}
+
+.contact {
+  text-align: center;
+  padding: 120px 0;
+}
+
+.contact small {
+  color: var(--purple);
+  font: 10px "Space Mono", monospace;
+  letter-spacing: 2px;
+}
+
+.contact h2 {
+  font-size: clamp(48px, 9vw, 92px);
+  letter-spacing: -6px;
+  line-height: .95;
+  margin: 30px 0;
+}
+
+.contact h2 span { color: var(--purple); }
+
+.contact p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 35px;
+}
+
+.contact-button {
+  display: inline-flex;
+  padding: 16px 25px;
+  border-radius: 8px;
+  background: linear-gradient(100deg, #9174ed, #4d9eea);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .3s;
+  box-shadow: 0 0 30px rgba(130,110,240,.15);
+}
+
+.contact-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 40px rgba(130,110,240,.4);
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 25px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  font: 9px "Space Mono", monospace;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: .8s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width:650px) {
+  .container { width: calc(100% - 36px); }
+
+  .nav { gap: 14px; }
+  .nav a { font-size: 10px; }
+
+  .hero { min-height: 620px; }
+
+  .hero-bottom {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .hero-meta { text-align: left; }
+
+  .intro { grid-template-columns: 1fr; gap: 25px; }
+
+  .hobbies, .socials { grid-template-columns: 1fr; }
+
+  section.content { padding: 80px 0; }
+
+  .contact h2 { letter-spacing: -3px; }
+
+  footer { flex-direction: column; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+</div>
+
+<canvas id="stars"></canvas>
+<div class="noise"></div>
+
+<div class="container">
+
+<header>
+  <a href="#" class="logo">uxfrae<span>.</span></a>
+
+  <nav class="nav">
+    <a href="#about">about</a>
+    <a href="#interests">interests</a>
+    <a href="#socials">socials</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="availability">
+    <span class="dot"></span>
+    probably listening to something
+  </div>
+
+  <h1>
+    <span class="name">uxfrae</span>
+    <span class="sub">welcome to my little universe.</span>
+  </h1>
+
+  <div class="hero-bottom">
+    <div>
+      <p>
+        hey, i'm <strong>uxfrae.</strong> just someone who enjoys
+        music, gaming, and spending time online.
+        nothing too serious. just vibing.
+      </p>
+
+      <div class="equalizer" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+    </div>
+
+    <div class="hero-meta">
+      CURRENT STATUS<br>
+      <span>ONLINE SOMEWHERE</span><br>
+      MODE: DOING WHATEVER
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span>MUSIC <b>✳</b> GAMES <b>✳</b> GOOD VIBES <b>✳</b> LATE NIGHTS <b>✳</b> REPEAT <b>✳</b></span>
+    <span>MUSIC <b>✳</b> GAMES <b>✳</b> GOOD VIBES <b>✳</b> LATE NIGHTS <b>✳</b> REPEAT <b>✳</b></span>
+  </div>
+</div>
+
+<section class="content reveal" id="about">
+  <div class="section-top">
+    <h2>Who am I?</h2>
+    <span class="section-number">01 / ME</span>
+  </div>
+
+  <div class="intro">
+    <div class="intro-big">
+      Not much of a story.
+      Just <span>me, my music,</span>
+      and whatever game I'm playing.
+    </div>
+
+    <div class="intro-small">
+      I'm uxfrae. I like keeping things simple,
+      finding music I enjoy, playing games,
+      and hanging around online.
+      This page is basically a small piece of my internet life.
+    </div>
+  </div>
+</section>
+
+<section class="content reveal">
+  <div class="section-top">
+    <h2>Currently vibing.</h2>
+    <span class="section-number">02 / MUSIC</span>
+  </div>
+
+  <div class="music-card">
+    <div class="music-inner">
+      <div class="music-label">♫ &nbsp; MUSIC IS ALWAYS ON</div>
+
+      <h3>One more song.</h3>
+
+      <p>
+        Sometimes the best part of the day is just putting on
+        your headphones and getting lost in the music.
+      </p>
+
+      <div class="track-visual" aria-hidden="true">
+        <span style="height:40%"></span>
+        <span style="height:75%"></span>
+        <span style="height:30%"></span>
+        <span style="height:90%"></span>
+        <span style="height:55%"></span>
+        <span style="height:25%"></span>
+        <span style="height:80%"></span>
+        <span style="height:45%"></span>
+        <span style="height:100%"></span>
+        <span style="height:35%"></span>
+        <span style="height:65%"></span>
+        <span style="height:25%"></span>
+        <span style="height:85%"></span>
+        <span style="height:50%"></span>
+        <span style="height:75%"></span>
+        <span style="height:35%"></span>
+        <span style="height:95%"></span>
+        <span style="height:45%"></span>
+        <span style="height:65%"></span>
+        <span style="height:30%"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content reveal" id="interests">
+  <div class="section-top">
+    <h2>My kind of stuff.</h2>
+    <span class="section-number">03 / INTERESTS</span>
+  </div>
+
+  <div class="hobbies">
+    <article class="hobby">
+      <div class="hobby-icon">🎧</div>
+      <h3>Music</h3>
+      <p>Finding songs, listening for hours, and enjoying the vibe.</p>
+    </article>
+
+    <article class="hobby">
+      <div class="hobby-icon">🎮</div>
+      <h3>Gaming</h3>
+      <p>Getting into games, having fun, and losing track of time.</p>
+    </article>
+
+    <article class="hobby">
+      <div class="hobby-icon">🌙</div>
+      <h3>Late nights</h3>
+      <p>Quiet hours, headphones on, and just being online.</p>
+    </article>
+
+    <article class="hobby">
+      <div class="hobby-icon">💬</div>
+      <h3>Socials</h3>
+      <p>Talking to people and hanging around the internet.</p>
+    </article>
+  </div>
+</section>
+
+<section class="content reveal" id="socials">
+  <div class="section-top">
+    <h2>Find me.</h2>
+    <span class="section-number">04 / SOCIALS</span>
+  </div>
+
+  <div class="socials">
+
+    <a class="social" href="https://discord.com/users/leenoocs" target="_blank" rel="noopener noreferrer">
+      <div class="social-left">
+        <strong>Discord</strong>
+        <small>leenoocs</small>
+      </div>
+      <span class="social-arrow">↗</span>
+    </a>
+
+    <a class="social" href="https://www.tiktok.com/@jk.not_official" target="_blank" rel="noopener noreferrer">
+      <div class="social-left">
+        <strong>TikTok</strong>
+        <small>@jk.not_official</small>
+      </div>
+      <span class="social-arrow">↗</span>
+    </a>
+
+  </div>
+</section>
+
+<section class="contact reveal">
+  <small>END OF THE INTERNET TOUR</small>
+
+  <h2>
+    Stay a little.<br>
+    <span>Say hello.</span>
+  </h2>
+
+  <p>There's always room for another conversation.</p>
+
+  <a class="contact-button"
+     href="https://discord.com/users/leenoocs"
+     target="_blank"
+     rel="noopener noreferrer">
+    FIND ME ON DISCORD ↗
+  </a>
+</section>
+
+<footer>
+  <span>© <span id="year"></span> UXFRAE</span>
+  <span>JUST HERE FOR THE VIBES.</span>
+  <span>STAY COOL ♡</span>
+</footer>
+
+</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById("stars");
+  const ctx = canvas.getContext("2d");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let w, h, stars = [];
+  let pointer = { x: -1000, y: -1000 };
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    w = window.innerWidth;
+    h = window.innerHeight;
+
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+
+    canvas.style.width = w + "px";
+    canvas.style.height = h + "px";
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    stars = Array.from({ length: Math.min(130, Math.floor(w * h / 8500)) }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 1.5 + .3,
+      speed: Math.random() * .3 + .05,
+      phase: Math.random() * 6
+    }));
+  }
+
+  function draw(time = 0) {
+    ctx.clearRect(0, 0, w, h);
+
+    stars.forEach(s => {
+      if (!reduced) s.y -= s.speed;
+
+      if (s.y < -5) {
+        s.y = h + 5;
+        s.x = Math.random() * w;
+      }
+
+      const twinkle = .35 + Math.sin(time * .001 + s.phase) * .25;
+
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(194,184,255,${twinkle})`;
+      ctx.fill();
+
+      const dx = pointer.x - s.x;
+      const dy = pointer.y - s.y;
+
+      if (Math.hypot(dx, dy) < 100) {
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(pointer.x, pointer.y);
+        ctx.strokeStyle = "rgba(167,139,250,.10)";
+        ctx.stroke();
+      }
+    });
+
+    if (!reduced) requestAnimationFrame(draw);
+  }
+
+  window.addEventListener("resize", resize);
+
+  window.addEventListener("pointermove", e => {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+  }, { passive: true });
+
+  resize();
+  draw();
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: .12 });
+
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+
+</body>
+</html>
